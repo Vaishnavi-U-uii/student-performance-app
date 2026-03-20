@@ -1,0 +1,33 @@
+import streamlit as st
+import pickle
+import pandas as pd
+
+# Load model
+model = pickle.load(open('model.pkl', 'rb'))
+
+st.title("🎓 Student Performance Predictor")
+
+st.write("Enter student details:")
+
+# Inputs (based on your dataset)
+is_first_child = st.selectbox("Is First Child", [0, 1])
+siblings = st.number_input("Number of Siblings", 0, 10)
+math = st.number_input("Math Score", 0, 100)
+reading = st.number_input("Reading Score", 0, 100)
+writing = st.number_input("Writing Score", 0, 100)
+
+if st.button("Predict"):
+
+    input_data = pd.DataFrame({
+        'IsFirstChild': [is_first_child],
+        'NrSiblings': [siblings],
+        'MathScore': [math],
+        'ReadingScore': [reading],
+        'WritingScore': [writing]
+    })
+
+    prediction = model.predict(input_data)
+
+    st.success(f"📊 Performance Index: {prediction[0]:.2f}")
+
+!streamlit run app.py
